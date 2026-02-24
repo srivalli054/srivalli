@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Popup</title>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+<style>
+body {
+  font-family: Arial;
+  background: #333;
+}
+
+/* product grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  background: #eee;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+}
+
+/* popup modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  width: 700px;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+}
+
+.modal-content img {
+  width: 200px;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="products">
+  <div class="card" onclick="openPopup('Eyeshadow Palette with Mirror','Versatile range of shades for stunning looks','https://i.ibb.co/QrPZ9FD/eye.png')">
+    <img src="https://i.ibb.co/QrPZ9FD/eye.png">
+    <p>Eyeshadow</p>
+  </div>
+
+  <div class="card" onclick="openPopup('Calvin Klein CK One','Fresh citrus fragrance','https://i.ibb.co/0c7Tz5q/perfume.png')">
+    <img src="https://i.ibb.co/0c7Tz5q/perfume.png">
+    <p>Perfume</p>
+  </div>
+
+  <div class="card" onclick="openPopup('Chanel Coco Noir','Luxury perfume','https://i.ibb.co/3YFv9KJ/perfume2.png')">
+    <img src="https://i.ibb.co/3YFv9KJ/perfume2.png">
+    <p>Chanel</p>
+  </div>
+
+  <div class="card" onclick="openPopup('Dior J’adore','Elegant fragrance','https://i.ibb.co/yYx2h3K/perfume3.png')">
+    <img src="https://i.ibb.co/yYx2h3K/perfume3.png">
+    <p>Dior</p>
+  </div>
+</div>
+
+<!-- popup -->
+<div class="modal" id="popup">
+  <div class="modal-content">
+    <span class="close" onclick="closePopup()">✖</span>
+    <h2 id="title"></h2>
+    <p id="desc"></p>
+    <img id="img">
+  </div>
+</div>
+
+<script>
+function openPopup(title, desc, img) {
+  document.getElementById("title").innerText = title;
+  document.getElementById("desc").innerText = desc;
+  document.getElementById("img").src = img;
+  document.getElementById("popup").style.display = "flex";
+  
+        var s = 0;
+        var cartItems = [];
+        function genTable(products) {
+            document.getElementById('products').innerHTML=""
+            products.forEach(function (product) {
+                var productCard = document.createElement("div")
+                var productImg = document.createElement("img")
+                productImg.src = product.thumbnail
+                productCard.appendChild(productImg)
+                var productTitle = document.createElement("h4")
+                productTitle.innerText = product.title
+                productCard.appendChild(productTitle)
+                var addToCartBtn = document.createElement("button")
+                addToCartBtn.innerText = 'Add To Cart'
+                addToCartBtn.onclick = function () { addToCart(product) }
+                productCard.appendChild(addToCartBtn)
+
+                document.getElementById('products').appendChild(productCard)
+            })
+        }
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

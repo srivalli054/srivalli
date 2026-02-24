@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ON OFF Box</title>
+
+    <style>
+        #box {
+            width: 150px;
+            height: 150px;
+            background-color: yellow;
+           
+        }
+
+        button {
+            width: 70px;
+            height: 35px;
+            font-size: 16px;
+           
+        }
+
+        #on {
+            background-color: red;
+            color: black;
+            border: 1px solid black;
+        }
+
+        #off {
+            background-color: white;
+            color: black;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div id="box"></div>
+
+    <button id="on" onclick="turnOn()">ON</button>
+    <button id="off" onclick="turnOff()">OFF</button>
+
+    <script>
+        function turnOn() {
+            document.getElementById("box").style.backgroundColor = "yellow";
+        }
+
+        function turnOff() {
+            document.getElementById("box").style.backgroundColor = "white";
+        }
+    </script>
+
+
+</body>
+</html>

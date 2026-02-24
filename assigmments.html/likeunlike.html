@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Like and Dislike Button</title>
+
+<style>
+body{
+    font-family: Arial;
+}
+
+h1{
+    font-size: 48px;
+}
+
+.container{
+    margin-top: 30px;
+}
+
+.btn{
+    width: 160px;
+    height: 90px;
+    font-size: 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 3px solid black;
+}
+
+.like{
+    background-color: lightgreen;
+}
+
+.dislike{
+    background-color: red;
+    color: black;
+    margin-top: 40px;
+}
+
+.count{
+    font-size: 32px;
+    margin-left: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Like and Dislike Button</h1>
+
+<div class="container">
+    <button class="btn like" onclick="likeCount()">Like</button>
+    <span class="count" id="like">0</span>
+</div>
+
+<div class="container">
+    <button class="btn dislike" onclick="dislikeCount()">Dislike</button>
+    <span class="count" id="dislike">0</span>
+</div>
+
+<script>
+let like = 0;
+let dislike = 0;
+
+function likeCount(){
+    like++;
+    document.getElementById("like").innerText = like;
+}
+
+function dislikeCount(){
+    dislike++;
+    document.getElementById("dislike").innerText = dislike;
+}
+</script>
+
+</body>
+</html>

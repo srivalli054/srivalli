@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toggle Example</title>
+</head>
+<body>
+
+<button id="btn">Toggle</button>
+<span id="text">true</span>
+
+<script>
+    var text = document.getElementById("text");
+
+    document.getElementById("btn").onclick = function () {
+
+        if (text.innerText == "true") {
+            text.innerText = "false";
+        } else {
+            text.innerText = "true";
+        }
+
+    };
+</script>
+
+</body>
+</html> 

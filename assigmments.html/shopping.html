@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Todo App</title>
+
+<style>
+body{
+    font-family: Arial;
+    padding:20px;
+}
+input{
+    padding:6px;
+    width:200px;
+}
+button{
+    padding:6px 10px;
+    margin-left:5px;
+    cursor:pointer;
+}
+li{
+    margin:8px 0;
+}
+.done{
+    text-decoration: line-through;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<input type="text" id="taskInput" placeholder="Shopping">
+<button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask(){
+    let input = document.getElementById("taskInput");
+    let task = input.value.trim();
+    if(task==="") return;
+
+    let li = document.createElement("li");
+    li.innerText = task + " ";
+
+    let doneBtn = document.createElement("button");
+    doneBtn.innerText = "Done";
+    doneBtn.onclick = function(){
+        li.classList.add("done");
+        doneBtn.style.display="none";
+        undoBtn.style.display="inline";
+    };
+
+    let undoBtn = document.createElement("button");
+    undoBtn.innerText = "Undo";
+    undoBtn.style.display="none";
+    undoBtn.onclick = function(){
+        li.classList.remove("done");
+        undoBtn.style.display="none";
+        doneBtn.style.display="inline";
+    };
+
+    let delBtn = document.createElement("button");
+    delBtn.innerText = "Delete";
+    delBtn.onclick = function(){
+        li.remove();
+    };
+
+    li.appendChild(doneBtn);
+    li.appendChild(undoBtn);
+    li.appendChild(delBtn);
+
+    document.getElementById("taskList").appendChild(li);
+    input.value="";
+}
+</script>
+
+</body>
+</html>

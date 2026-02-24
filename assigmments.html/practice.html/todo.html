@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Todo</title>
+</head>
+<body>
+
+  <h2>Todo List</h2>
+
+  <input type="text" id="task">
+  <button onclick="addTask()">ADD</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      var task = document.getElementById("task").value;
+
+      if(task == "") {
+        alert("Enter a task");
+        return;
+      }
+
+      var li = document.createElement("li");
+      li.innerText = task;
+
+      document.getElementById("list").appendChild(li);
+      document.getElementById("task").value = "";
+    }
+  </script>
+
+</body>
+</html>

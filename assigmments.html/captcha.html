@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Captcha Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #captcha {
+            font-size: 40px;
+            color: green;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 250px;
+            height: 35px;
+            font-size: 18px;
+            padding: 5px;
+        }
+
+        button {
+            height: 40px;
+            font-size: 18px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        #msg {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="captcha"></div>
+
+    <input type="text" id="userInput" placeholder="Enter captcha">
+    <button onclick="checkCaptcha()">Submit</button>
+
+    <div id="msg"></div>
+
+    <script>
+        let captchaText = "";
+
+        function generateCaptcha() {
+            let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            captchaText = "";
+
+            for (let i = 0; i < 6; i++) {
+                let randomIndex = Math.floor(Math.random() * chars.length);
+                captchaText += chars[randomIndex];
+            }
+
+            document.getElementById("captcha").innerText = captchaText;
+        }
+
+        function checkCaptcha() {
+            let userValue = document.getElementById("userInput").value;
+
+            if (userValue === captchaText) {
+                document.getElementById("msg").innerText = "Captcha Matched ✅";
+                document.getElementById("msg").style.color = "green";
+            } else {
+                document.getElementById("msg").innerText = "Captcha Not Matched ❌";
+                document.getElementById("msg").style.color = "red";
+                generateCaptcha(); // regenerate on wrong
+            }
+        }
+
+        // generate captcha on page load
+        generateCaptcha();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<style>
+body{
+    font-family: Arial;
+    padding: 20px;
+}
+
+label{
+    display: inline-block;
+    width: 90px;
+}
+
+input{
+    width: 220px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+button{
+    width: 320px;
+    padding: 8px;
+    background-color: dodgerblue;
+    color: white;
+    border: none;
+    font-size: 16px;
+    
+}
+</style>
+</head>
+
+<body>
+
+<label>FullName:</label>
+<input type="text" id="name"><br>
+
+<label>ContactNo:</label>
+<input type="text" id="contact"><br>
+
+<label>EmailId:</label>
+<input type="email" id="email"><br>
+
+<button onclick="addDetails()">Add Details</button>
+
+<script>
+function addDetails(){
+    let name = document.getElementById("name").value;
+    let contact = document.getElementById("contact").value;
+    let email = document.getElementById("email").value;
+
+}
+</script>
+
+</body>
+</html>

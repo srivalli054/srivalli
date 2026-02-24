@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products Popup</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #777;
+    }
+
+    #products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-evenly;
+    }
+
+    #products div {
+      width: 150px;
+      text-align: center;
+      background: #fff;
+      box-shadow: 1px 1px 3px 1px;
+      border-radius: 10px;
+      margin: 5px;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    #products div img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    /* ===== Popup background ===== */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+    }
+
+    /* ===== Popup box ===== */
+    #popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      background: #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      display: none;
+    }
+
+    #popup img {
+      width: 200px;
+    }
+
+    #closeBtn {
+      float: right;
+      cursor: pointer;
+      font-weight: bold;
+      border: 1px solid #000;
+      padding: 2px 6px;
+      background: #eee;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Products</h2>
+
+  <div id="products"></div>
+
+  
+  <div id="overlay"></div>
+
+  
+  <div id="popup">
+    <span id="closeBtn">X</span>
+    <h2 id="pTitle"></h2>
+    <p id="pDesc"></p>
+    <img id="pImg">
+  </div>
+
+  <script>
+    function genTable(products) {
+      document.getElementById("products").innerHTML = "";
+
+      products.forEach(function(product) {
+        var card = document.createElement("div");
+
+        var img = document.createElement("img");
+        img.src = product.thumbnail;
+        card.appendChild(img);
+
+        var title = document.createElement("h4");
+        title.innerText = product.title;
+        card.appendChild(title);
+
+        card.onclick = function() {
+          showPopup(product);
+        };
+
+        document.getElementById("products").appendChild(card);
+      });
+    }
+
+    function showPopup(product) {
+      document.getElementById("pTitle").innerText = product.title;
+      document.getElementById("pDesc").innerText = product.description;
+      document.getElementById("pImg").src = product.thumbnail;
+
+      document.getElementById("overlay").style.display = "block";
+      document.getElementById("popup").style.display = "block";
+    }
+
+    document.getElementById("closeBtn").onclick = function() {
+      document.getElementById("overlay").style.display = "none";
+      document.getElementById("popup").style.display = "none";
+    };
+
+    function getProducts() {
+      fetch("https://dummyjson.com/products?limit=30")
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          genTable(data.products);
+        });
+    }
+
+    getProducts();
+  </script>
+</body>
+</html>

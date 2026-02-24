@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #575656;
+    }
+
+    #products {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    #products div {
+      width: 150px;
+      text-align: center;
+      background: #d0c9c9;
+      border-radius: 10px;
+      margin: 5px;
+      padding: 5px;
+     
+    }
+
+    #products img {
+      width: 100%;
+      height: 120px;
+      
+    }
+     
+    .desc {
+      font-size: 12px;
+      color: #333;
+      display: none;
+    
+    }   
+  </style>
+</head>
+
+<body>
+  <h1>Products</h1>
+
+  <div id="products"></div>
+  
+
+
+  <script>
+    function genTable(products) {
+      document.getElementById('products').innerHTML = "";
+
+      products.forEach(function (product) {
+        var productCard = document.createElement("div");
+
+        var productImg = document.createElement("img");
+        productImg.src = product.thumbnail;
+        productCard.appendChild(productImg);
+
+        var productTitle = document.createElement("h4");
+        productTitle.innerText = product.title;
+        productCard.appendChild(productTitle);
+
+        var productDesc = document.createElement("p");
+        productDesc.innerText = product.description;
+        productCard.appendChild(productDesc);
+        productDesc.className = "desc";
+
+       productCard.onclick = function () {
+         if (productDesc.style.display === "none") {
+              productDesc.style.display = "block";
+              } else {
+                 productDesc.style.display = "none";
+        }
+    };
+      document.getElementById('products').appendChild(productCard);
+      
+      });
+    }
+    function getProducts() {
+      fetch("https://dummyjson.com/products?limit=40")
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          genTable(data.products);
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    }
+
+    getProducts();
+  </script>
+</body>
+</html>

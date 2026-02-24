@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <h1 id="res"></h1>
+        <button onclick="m1()">increment</button>
+            <button onclick="m2()">decrement</button>
+     </head>
+     <body>
+        <script>
+            var count=0;
+            document.getElementById("res").innertext="count:"+count;
+            function m1(){
+                count  += 1;
+                document.getElementById("res").innerText="count:"+count
+            }
+            function m2(){
+                count-=1;
+                document.getElementById("res").innerText="count:"+count
+            
+            }
+        </script>
+     </body>
+     </html>

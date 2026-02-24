@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+   
+</head>
+<body>
+
+<button id="btn">click</button>
+
+<script>
+    let Count = 0;
+
+    document.getElementById("btn").addEventListener("click", function () {
+        Count++;
+
+        if (Count % 2 == 0) {
+            var btn = document.getElementById("btn");
+            btn.style.backgroundColor = "pink";
+            btn.style.color = "white";
+            document.getElementById("btn").innerText = "pink";
+        } else {
+            var btn = document.getElementById("btn");
+            btn.style.backgroundColor = "blue";
+            btn.style.color = "black";
+            document.getElementById("btn").innerText = "blue";
+        }
+    });
+</script>
+
+</body>
+</html>

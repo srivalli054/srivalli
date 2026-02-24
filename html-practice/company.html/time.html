@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stopwatch</title>
+    <style>
+        
+    #id {
+        background-color: black;   
+        color: white;              
+        padding: 20px;
+        width: 200px;
+        margin: auto;
+        border-radius: 10px;
+    }
+
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+        
+        #time {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="time" style="background-color: rgb(187, 0, 255); color: white; padding: 30px;">00:00:00</div>
+    
+
+
+    <button onclick="start()" style="background-color: rgb(0, 94, 255); color: black; padding: 30px;">Start</button>
+    <button onclick="stop()" style="background-color: rgb(0, 140, 255); color: black; padding: 30px;">Stop</button>
+    <button onclick="reset()" style="background-color: rgb(0, 55, 255); color: black; padding: 30px;">Reset</button>
+
+    <script>
+        let seconds = 0;
+        let minutes = 0;
+        let hours = 0;
+        let timer = null;
+
+        function start() {
+            if (timer !== null) return;
+
+            timer = setInterval(() => {
+                seconds++;
+
+                if (seconds === 60) {
+                    seconds = 0;
+                    minutes++;
+                }
+                if (minutes === 60) {
+                    minutes = 0;
+                    hours++;
+                }
+
+                document.getElementById("time").innerHTML =
+                    (hours < 10 ? "0" + hours : hours) + ":" +
+                    (minutes < 10 ? "0" + minutes : minutes) + ":" +
+                    (seconds < 10 ? "0" + seconds : seconds);
+            }, 1000);
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function reset() {
+            stop();
+            seconds = 0;
+            minutes = 0;
+            hours = 0;
+            document.getElementById("time").innerHTML = "00:00:00";
+        }
+    </script>
+
+</body>
+
+</html>
